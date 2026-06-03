@@ -1,0 +1,30 @@
+# Exclude local secrets
+.secrets/
+
+# Exclude the egg-info created by local install
+src/*.egg-info/
+
+# Exclude local virtual environments
+.venv/
+venv/
+.env
+env/
+
+
+# Exclude Python cache
+**/__pycache__/
+*.pyc
+
+# Exclude OS-specific files
+.DS_Store
+Thumbs.db
+
+# Exclude your git history (makes the build faster)
+.git/
+
+# PyCache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+

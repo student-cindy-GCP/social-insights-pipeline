@@ -1,0 +1,33 @@
+apiVersion: run.googleapis.com/v1
+kind: WorkerPool
+metadata:
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+    run.googleapis.com/manualInstanceCount: '1'
+    run.googleapis.com/scalingMode: manual
+  labels:
+    cloud.googleapis.com/location: us-west1
+  name: devsignals-manager
+spec:
+  instanceSplits:
+  - latestRevision: true
+    percent: 100
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+      labels:
+        build-id: ${VERSION}
+    spec:
+      containerConcurrency: 0
+      containers:
+      - image: ${NEW_IMAGE}
+        name: devsignals-manager-1
+        env:
+        - name: DEVSIGNALS_CONFIG
+          value: config_prod.yaml
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+      serviceAccountName: unified-devsignals-sa@socialmediumgcpdocanalysis.google.com.iam.gserviceaccount.com

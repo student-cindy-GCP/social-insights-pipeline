@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "../../../.."
+		},
+		{
+			"path": "../../../../../../../Downloads/DevSignal-cloud-run-deployment"
+		}
+	],
+	"settings": {
+		"sqltools.connections": [
+			{
+				"name": "BigQuery",
+				"authenticator": "SERVICE_ACCOUNT",
+				"location": "us",
+				"previewLimit": 50,
+				"driver": "BigQuery",
+				"keyfile": "/Users/cloude/Code/devsignals/devsignals-service/.secrets/unified-key.json"
+			}
+		]
+	}
+}

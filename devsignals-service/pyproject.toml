@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devsignals"
+version = "0.1.0"
+description = "Service for managing devsignals"
+requires-python = ">=3.13"
+dependencies = [
+    # --- Core ---
+    "db-dtypes~=1.5.0",
+    "pandas~=2.3.3",
+    "pyarrow~=23.0.0",
+    "pytest~=9.0.2",
+    "pytest-mock~=3.15.1",
+    "PyYAML~=6.0.3",
+    "python-dotenv~=1.2.1",
+    "structlog~=25.5.0",
+    "pyopenssl~=26.0.0",
+    "cryptography~=46.0.7",
+
+    # --- GCP ---
+    "google-api-python-client~=2.188.0",
+    "google-auth-httplib2~=0.3.0",
+    "google-auth-oauthlib~=1.2.4",
+    "google-cloud-bigquery~=3.40.0",
+    "google-cloud-bigquery-storage~=2.36.0",
+    "google-cloud-secret-manager~=2.26.0",
+    "google-cloud-spanner~=3.62.0",
+    "google-cloud-aiplatform~=1.139.0",
+    "google-cloud-quotas~=0.5.0",
+
+    # --- External APIs ---
+    "praw~=7.8.1",
+    "desearch-py~=1.0.9",
+    "xdk~=0.9.0",
+    "scrapebadger~=0.4.0",
+]
+
+[tool.setuptools]
+# This tells setuptools that your code lives in 'src'
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["devsignals*"]
+
+[project.scripts]
+devsignals-run = "devsignals.supervisor:main"
+
+[tool.setuptools.package-data]
+devsignals = ["config.yaml"]

@@ -1,0 +1,1 @@
+from devsignals.config.config import Config

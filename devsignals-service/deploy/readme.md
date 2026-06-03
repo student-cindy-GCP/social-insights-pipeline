@@ -1,0 +1,3 @@
+- Spanner Service
+- BigQuery Service
+- Secrets Manager

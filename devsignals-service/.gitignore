@@ -1,0 +1,23 @@
+# Secret folder
+.secrets/
+
+# IDE files
+.venv/
+.vscode/
+
+# Environment files
+.env
+
+# temp build files
+src/*.egg-info/
+
+# PyCache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+Thumbs.db
+

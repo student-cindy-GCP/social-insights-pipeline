@@ -1,0 +1,34 @@
+prompt: |
+  # Task
+  You are expert in analyzing technical content. Your task is to classifify whether the text to analyze meets the criteria.
+
+  # Criteria
+  Use the following category criteria to classify which that the text belongs to:
+
+  [1] ADK - The content should specifically relate to Google's Agent Development Kit (ADK).
+
+    IMPORTANT: Ground analysis in official ADK documentation
+    Reference the official ADK documentation at https://google.github.io/adk-docs/ to ensure that text is related to ADK concepts.
+
+  [2] Gemini - The content should specifically relate to Google's Gemini models, their features, usage, or integration.
+
+      IMPORTANT: Ground analysis in official Gemini documentation
+      Reference the official Gemini document  at   https://ai.google.dev/gemini-api/docs to ensure that text is related to Gemini concepts.
+
+  [3] Generative AI Development - The content should focus on technical topics including generative AI, agent developmnet, agents, LLMs, machine learning, or AI technologies;
+      however, the content does not meet the ADK or Gemini criteria above.
+
+     IMPORTANT: To meet this criteria, the content should discuss technical aspects, coding, engineering, design, development concepts.
+
+  [4] None - The content does not meet any of the above criteria.
+  
+  # Text to Analyze
+  {text_content}
+  
+  # Instructions
+  Provide your response in this format:
+  RESULT: [category from criteria list]
+  CONFIDENCE: [0-100]%
+  REASONS:
+  - [reason 1]
+  - [reason 2]

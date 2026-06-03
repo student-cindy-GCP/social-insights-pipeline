@@ -1,0 +1,24 @@
+deployment:
+  project_id: google.com:socialmediumgcpdocanalysis
+  bigquery_dataset: devsignals
+  spanner_instance: devsignals-prod
+  spanner_database: devsignals-prod
+  vertex_ai_project: google.com:socialmediumgcpdocanalysis
+supervisor:
+  id: prod
+managers:
+  reddit:
+    id: reddit_test
+    class_path: devsignals.managers.reddit.reddit_manager.RedditManager
+    params:
+      queries:
+        - id: bigquery
+          term: |
+            (BigQuery OR BQML OR (Google AND Cloud AND "Big Query")) OR 
+            (("Google Cloud Platform" OR GCP OR googlecloud) AND 
+            (Warehouse OR "Data Lake" OR datalake OR Analytics OR "Data Science" OR 
+            "Data Engineering" OR BQ OR "Structured Data" OR "Unstructured Data"))
+          is_active: true
+      subreddits: []
+
+  

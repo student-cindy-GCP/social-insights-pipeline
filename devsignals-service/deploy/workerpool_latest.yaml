@@ -1,0 +1,30 @@
+apiVersion: run.googleapis.com/v1
+kind: WorkerPool
+metadata:
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+    run.googleapis.com/manualInstanceCount: '1'
+    run.googleapis.com/scalingMode: manual
+  labels:
+    cloud.googleapis.com/location: us-west1
+  name: devsignals-manager
+spec:
+  instanceSplits:
+  - latestRevision: true
+    percent: 100
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+      labels:
+        build-id: 20260130-140614
+    spec:
+      containerConcurrency: 0
+      containers:
+      - image: us-central1-docker.pkg.dev/cloude-sandbox/devsignals-repo/devsignals-service@sha256:6f1179089b59330c8878d79302807aceceef4355750df8f83e3c587893ac8def
+        name: devsignals-manager-1
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+      serviceAccountName: unified-devsignals-sa@devsignals-prod.iam.gserviceaccount.com
